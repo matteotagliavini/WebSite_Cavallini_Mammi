@@ -120,10 +120,17 @@ body { font-family: var(--cp-font-sans); color: var(--cp-ink); background: var(-
   /* spazio in alto = altezza header (76px) + respiro; in basso spazio per l'indicatore di scroll */
   padding-top: calc(76px + clamp(32px, 7vh, 72px)); padding-bottom: clamp(88px, 12vh, 120px); }
 @media (max-height: 760px) and (min-width: 640px) {
-  .hero-title { font-size: 3.75rem; }
+  .hero-content .hero-title { margin-top: 1.25rem; font-size: 4.25rem; }
   .hero-content .hero-sub { margin-top: 1.25rem; font-size: 1.05rem; }
   .hero-content .hero-cta { margin-top: 1.75rem; }
 }
+
+/* Nome dello Studio come nel marchio: CAVALLINI grande e spaziato, sotto "& PARTNERS" piccolo e leggero.
+   Il margine negativo toglie lo spazio dopo l'ultima lettera, così le righe restano centrate. */
+.hero-title { margin-top: 1.75rem; font-size: clamp(2.2rem, 11vw, 5.5rem); line-height: 1; }
+.hero-name, .hero-partners { display: block; }
+.hero-name { font-weight: 700; letter-spacing: .07em; margin-right: -.07em; color: var(--cp-primary); }
+.hero-partners { margin-top: .42em; font-size: .42em; font-weight: 400; letter-spacing: .16em; margin-right: -.16em; color: var(--cp-secondary); }
 
 .hero-title, .hero-sub, .hero-cta, .hero-rule { opacity: 0; animation: cp-fade-up 1s ease forwards; }
 .hero-title { animation-delay: 1.6s; } .hero-rule { animation-delay: 1.9s; } .hero-sub { animation-delay: 2.1s; } .hero-cta { animation-delay: 2.4s; }
@@ -442,7 +449,7 @@ body { font-family: var(--cp-font-sans); color: var(--cp-ink); background: var(-
 @media (max-width: 767px) and (max-height: 720px) {
   .hero-mark-slot { width: 84px; }
   .hero-content { padding-top: 92px; padding-bottom: 28px; }
-  .hero-content .hero-title { margin-top: 1rem; font-size: 1.9rem; }
+  .hero-content .hero-title { margin-top: 1rem; font-size: 2.3rem; }
   .hero-content .hero-rule { margin-top: .75rem; }
   .hero-content .hero-sub { margin-top: 1rem; font-size: 1rem; }
   .hero-content .hero-cta { margin-top: 1.5rem; gap: .75rem; }

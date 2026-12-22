@@ -7,6 +7,7 @@ I comandi si eseguono nella cartella del progetto (PowerShell o Git Bash).
 
 | Versione | Data       | Commit  | Contenuto |
 |----------|------------|---------|-----------|
+| `v4.4`   | 22/12/2026 | (tag)   | Prima schermata: nome come nel marchio, CAVALLINI grande e spaziato, sotto "& PARTNERS" piccolo |
 | `v4.3`   | 22/12/2026 | (tag)   | Marchio nel menu in alto: "Cavallini & Partners" in minuscolo e senza grassetto |
 | `v4.2`   | 22/12/2026 | (tag)   | Ripristinata la sede di Bergamo (pagina sedi, "Dove siamo" in home, versione inglese) |
 | `v4.1`   | 22/12/2026 | (tag)   | Pagina sedi: pulsanti "Apri in Google Maps" tutti blu |
@@ -52,6 +53,6 @@ oppure ripristina anche il file corrispondente in `en/`.
 2. Fai il commit, poi crea l'etichetta e pubblica:
 
 ```
-git tag -a v4.4 -m "Descrizione breve"
+git tag -a v4.5 -m "Descrizione breve"
 git push origin main --tags
 ```
