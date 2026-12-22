@@ -120,14 +120,16 @@ body { font-family: var(--cp-font-sans); color: var(--cp-ink); background: var(-
   /* spazio in alto = altezza header (76px) + respiro; in basso spazio per l'indicatore di scroll */
   padding-top: calc(76px + clamp(32px, 7vh, 72px)); padding-bottom: clamp(88px, 12vh, 120px); }
 @media (max-height: 760px) and (min-width: 640px) {
-  .hero-content .hero-title { margin-top: 1.25rem; font-size: 4.25rem; }
   .hero-content .hero-sub { margin-top: 1.25rem; font-size: 1.05rem; }
   .hero-content .hero-cta { margin-top: 1.75rem; }
 }
 
 /* Nome dello Studio come nel marchio: CAVALLINI grande e spaziato, sotto "& PARTNERS" piccolo e leggero.
    Il margine negativo toglie lo spazio dopo l'ultima lettera, così le righe restano centrate. */
-.hero-title { margin-top: 1.75rem; font-size: clamp(2.2rem, 11vw, 5.5rem); line-height: 1; }
+/* Corpo del nome legato alla larghezza del logo (--logo-w): la proporzione tra i due resta la stessa
+   su ogni schermo. Per ingrandire o ridurre solo il nome si cambia il fattore .275. */
+.hero-content { --logo-w: clamp(136px, min(15vw, 19vh), 210px); }
+.hero-title { margin-top: 1.5rem; font-size: calc(var(--logo-w) * .275); line-height: 1; }
 .hero-name, .hero-partners { display: block; }
 .hero-name { font-weight: 700; letter-spacing: .07em; margin-right: -.07em; color: var(--cp-primary); }
 .hero-partners { margin-top: .42em; font-size: .42em; font-weight: 400; letter-spacing: .16em; margin-right: -.16em; color: var(--cp-secondary); }
@@ -143,7 +145,7 @@ body { font-family: var(--cp-font-sans); color: var(--cp-ink); background: var(-
 /* ---------- Logo protagonista ---------- */
 /* Logo dell'hero: dimensione legata sia alla larghezza sia all'altezza dello schermo,
    così resta proporzionato e non finisce mai a ridosso del menu */
-.hero-mark-slot { width: clamp(104px, min(15vw, 19vh), 190px); aspect-ratio: 100 / 94; }
+.hero-mark-slot { width: var(--logo-w); aspect-ratio: 100 / 94; }
 /* Sempre nei colori ufficiali del marchio */
 .stage-mark { width: 100%; --fa: #1A2F55; --fb: #4E729E; --fo: 1; --lo: 1; }
 .stage-mark svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -452,9 +454,9 @@ body { font-family: var(--cp-font-sans); color: var(--cp-ink); background: var(-
   .hero-content .hero-rule { letter-spacing: .1em; }
 }
 @media (max-width: 767px) and (max-height: 720px) {
-  .hero-mark-slot { width: 84px; }
+  .hero-content { --logo-w: 116px; }
   .hero-content { padding-top: 92px; padding-bottom: 28px; }
-  .hero-content .hero-title { margin-top: 1rem; font-size: 2.3rem; }
+  .hero-content .hero-title { margin-top: 1rem; }
   .hero-content .hero-rule { margin-top: .75rem; }
   .hero-content .hero-sub { margin-top: 1rem; font-size: 1rem; }
   .hero-content .hero-cta { margin-top: 1.5rem; gap: .75rem; }
