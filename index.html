@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cavallini &amp; Partners | Commercialisti a Sassuolo</title>
   <meta name="description" content="Cavallini & Partners, Dottori Commercialisti e Revisori Legali a Sassuolo (MO): consulenza tributaria, societaria, contabile e internazionale.">
-  <meta name="theme-color" content="#1E3A5F">
+  <meta name="theme-color" content="#1A2F55">
   <link rel="icon" href="assets/img/logo/logo.svg" type="image/svg+xml">
   <meta property="og:title" content="Cavallini &amp; Partners | Commercialisti a Sassuolo">
   <meta property="og:description" content="Cavallini & Partners, Dottori Commercialisti e Revisori Legali a Sassuolo (MO): consulenza tributaria, societaria, contabile e internazionale.">
@@ -23,8 +23,8 @@
     if (window.tailwind) tailwind.config = {
       theme: { extend: {
         colors: {
-          primary:   { DEFAULT: '#1E3A5F', 700: '#152B47', 900: '#0F2036' },
-          secondary: { DEFAULT: '#5B7B9C', 300: '#A9BCD0' },
+          primary:   { DEFAULT: '#1A2F55', 700: '#132340', 900: '#0D1A30' },
+          secondary: { DEFAULT: '#4E729E', 300: '#A9BCD0' },
           ink: '#111827'
         },
         fontFamily: { serif: ['"Avenir Next LT Pro"', '"Avenir Next"', 'Avenir', '"Nunito Sans"', 'system-ui', 'sans-serif'], sans: ['"Avenir Next LT Pro"', '"Avenir Next"', 'Avenir', '"Nunito Sans"', 'system-ui', 'sans-serif'] },
@@ -32,7 +32,7 @@
       } }
     }
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=202611111831">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612220940">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,18 +62,18 @@
   <!-- =========================================================
        HEADER — WP: header.php (menu: wp_nav_menu 'primary'; selettore lingua: WPML/Polylang)
        ========================================================= -->
-  <header id="site-header" class="site-header fixed inset-x-0 top-0 z-50">
+  <header id="site-header" class="site-header is-light fixed inset-x-0 top-0 z-50">
     <div class="mx-auto max-w-site px-5 md:px-8 h-[76px] flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3" aria-label="Cavallini &amp; Partners — Home">
         <img src="assets/img/logo/logo.svg" alt="" class="brand-logo h-9 w-auto">
-        <span class="brand-text font-serif text-xl md:text-2xl font-semibold tracking-wide">Cavallini <span class="font-medium">&amp;</span> Partners</span>
+        <span class="brand-text uppercase font-serif text-xl md:text-2xl font-semibold tracking-wide">Cavallini <span class="font-medium">&amp;</span> Partners</span>
       </a>
 
       <nav class="hidden lg:flex items-center gap-8 text-[0.9rem]" aria-label="Menu principale">
         <a class="nav-link" href="#studio">Lo Studio</a>
         <a class="nav-link" href="servizi.html">Servizi</a>
         <a class="nav-link" href="team.html">Team</a>
-        <a class="nav-link" href="#sede">Dove siamo</a>
+        <a class="nav-link" href="sedi.html">Dove siamo</a>
         <a class="btn btn-primary nav-cta !py-2.5 !px-5 !text-sm" href="#contatti">Contattaci</a>
         <span class="lang-switch" aria-label="Lingua"><span class="is-current" aria-current="true">IT</span><a href="en/index.html" hreflang="en" lang="en">EN</a></span>
       </nav>
@@ -91,7 +91,7 @@
         <a class="py-3 border-b border-gray-100" href="#studio">Lo Studio</a>
         <a class="py-3 border-b border-gray-100" href="servizi.html">Servizi</a>
         <a class="py-3 border-b border-gray-100" href="team.html">Team</a>
-        <a class="py-3 border-b border-gray-100" href="#sede">Dove siamo</a>
+        <a class="py-3 border-b border-gray-100" href="sedi.html">Dove siamo</a>
         <a class="btn btn-primary mt-4" href="#contatti">Contattaci</a>
       </nav>
     </div>
@@ -103,8 +103,8 @@
          STAGE "SCROLLYTELLING" — Hero + Lo Studio
          Ispirato al video di riferimento: la sezione resta "agganciata" allo schermo
          (position: sticky) mentre lo scroll guida l'animazione del logo:
-           1. Hero blu: il logo si traccia, poi ruota in 3D (si vede di taglio) mentre
-              lo sfondo passa dal blu al chiaro e il logo cambia colore;
+           1. Hero chiaro (palazzo in trasparenza): il logo si traccia nei suoi colori ufficiali,
+              poi scivola verso destra ingrandendosi mentre l'immagine sfuma;
            2. Il logo atterra grande a destra, con il testo "Lo Studio" a sinistra;
            4. Il logo si sposta e si alleggerisce fino a diventare la filigrana di sfondo.
          Senza JavaScript o con "riduci movimento": hero e testo in sequenza, statici.
@@ -138,19 +138,19 @@
               </div>
             </div>
 
-            <h1 class="hero-title font-serif font-semibold mt-8 text-5xl sm:text-6xl md:text-7xl tracking-wide leading-none">
-              Cavallini <span class="font-medium text-secondary-300">&amp;</span> Partners
+            <h1 class="hero-title font-serif font-semibold uppercase text-primary mt-8 text-[2.15rem] sm:text-5xl lg:text-[4.25rem] tracking-wide leading-tight">
+              Cavallini <span class="whitespace-nowrap"><span class="font-medium text-secondary">&amp;</span> Partners</span>
             </h1>
-            <div class="hero-rule mt-6 flex items-center gap-4 text-[0.72rem] uppercase tracking-[0.32em] text-secondary-300">
-              <span class="h-px w-10 bg-secondary-300/70"></span>Dottori Commercialisti<span class="h-px w-10 bg-secondary-300/70"></span>
+            <div class="hero-rule mt-6 flex items-center gap-4 text-[0.72rem] sm:text-[0.8rem] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.26em] leading-relaxed text-secondary">
+              <span class="hidden sm:block h-px w-10 bg-secondary/60"></span>Dottori Commercialisti e Revisori Legali<span class="hidden sm:block h-px w-10 bg-secondary/60"></span>
             </div>
-            <p class="hero-sub mt-8 max-w-2xl text-lg md:text-xl text-white/85 leading-relaxed">
+            <p class="hero-sub mt-8 max-w-2xl text-lg md:text-xl text-gray-700 leading-relaxed">
               Affianchiamo imprese, professionisti e famiglie nelle scelte fiscali, societarie e contabili,
               con competenza, riservatezza e un dialogo diretto.
             </p>
             <div class="hero-cta mt-10 flex flex-col sm:flex-row gap-4">
-              <a href="#servizi" class="btn btn-light">Scopri i servizi</a>
-              <a href="#contatti" class="btn btn-outline-light">Richiedi un appuntamento</a>
+              <a href="#servizi" class="btn btn-primary">Scopri i servizi</a>
+              <a href="#contatti" class="btn btn-outline btn-on-photo">Richiedi un appuntamento</a>
             </div>
           </div>
           <span class="scroll-cue" aria-hidden="true"></span>
@@ -166,8 +166,9 @@
               </h2>
               <p class="stage-p mt-6 text-gray-600 leading-relaxed text-lg">
                 Cavallini &amp; Partners è uno Studio professionale di Dottori Commercialisti e Revisori Legali,
-                con sede a Sassuolo (MO). Operiamo nella consulenza tributaria, contrattuale, societaria,
-                aziendale e contabile, con esperienza a livello internazionale.
+                con sede principale a Sassuolo (MO) e una presenza diffusa tra Emilia-Romagna, Lombardia e Veneto.
+                Operiamo nella consulenza tributaria, contrattuale, societaria, aziendale e contabile,
+                con esperienza a livello internazionale.
               </p>
               <!-- I quattro valori, nella stessa schermata (desktop/tablet): entrano uno alla volta
                    mentre le parti del logo si separano. Su smartphone sono nella sezione #valori. -->
@@ -369,7 +370,7 @@
           <header class="sede-head sede-head-l reveal">
             <span class="eyebrow">Dove siamo</span>
             <h2 class="font-serif text-4xl md:text-5xl text-primary font-semibold mt-5 leading-tight">Ci trovate a Sassuolo</h2>
-            <p class="mt-5 text-gray-600 text-lg leading-relaxed">Lo Studio ha la sua sede principale a Sassuolo, nel cuore del distretto ceramico, facilmente raggiungibile in auto. Siamo presenti anche a <a class="text-primary font-medium underline underline-offset-4 decoration-secondary-300 hover:decoration-primary" href="sedi.html#modena">Modena</a>, <a class="text-primary font-medium underline underline-offset-4 decoration-secondary-300 hover:decoration-primary" href="sedi.html#pieve">Pieve di Soligo</a> e <a class="text-primary font-medium underline underline-offset-4 decoration-secondary-300 hover:decoration-primary" href="sedi.html#bergamo">Bergamo</a>.</p>
+            <p class="mt-5 text-gray-600 text-lg leading-relaxed">Lo Studio ha la sua sede principale a Sassuolo, nel cuore del distretto ceramico, facilmente raggiungibile in auto. Siamo presenti anche a <a class="text-primary font-medium underline underline-offset-4 decoration-secondary-300 hover:decoration-primary" href="sedi.html#modena">Modena</a> e <a class="text-primary font-medium underline underline-offset-4 decoration-secondary-300 hover:decoration-primary" href="sedi.html#pieve">Pieve di Soligo</a>.</p>
           </header>
           <div class="sede-body-l reveal">
               <!-- Scheda sede — WP: blocco "Gruppo" con i dati dello studio (o campi del Customizer) -->
@@ -416,7 +417,7 @@
                 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                 <div class="field sm:col-span-2">
                   <label class="!flex items-start gap-3 !font-normal !text-sm !text-gray-600 cursor-pointer">
-                    <input id="f-privacy" name="privacy" type="checkbox" class="!w-4 !h-4 mt-0.5 accent-[#1E3A5F]" required>
+                    <input id="f-privacy" name="privacy" type="checkbox" class="!w-4 !h-4 mt-0.5 accent-[#1A2F55]" required>
                     <span>Ho letto l'<a href="privacy.html" class="text-primary underline">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. *</span>
                   </label>
                   <p class="error-msg">È necessario accettare l'informativa.</p>
@@ -439,7 +440,7 @@
           <div class="md:col-span-4">
             <div class="flex items-center gap-3">
               <img src="assets/img/logo/logo.svg" alt="" class="h-10 w-auto" style="filter:brightness(0) invert(1)">
-              <span class="font-serif text-2xl text-white font-semibold">Cavallini &amp; Partners</span>
+              <span class="font-serif text-xl text-white font-semibold uppercase tracking-wide">Cavallini &amp; Partners</span>
             </div>
             <p class="mt-5 text-sm leading-relaxed max-w-sm">Dottori Commercialisti e Revisori Legali a Sassuolo (MO). Consulenza tributaria, societaria, contabile e internazionale.</p>
           </div>
@@ -481,6 +482,6 @@
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
   </a>
 
-  <script src="assets/js/main.js?v=202611111831" defer></script>
+  <script src="assets/js/main.js?v=202612220940" defer></script>
 </body>
 </html>

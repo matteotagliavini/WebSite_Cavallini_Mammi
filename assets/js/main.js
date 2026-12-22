@@ -11,7 +11,7 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 
-  /* ---------- Header: trasparente sull'hero blu, bianco quando lo sfondo diventa chiaro ---------- */
+  /* ---------- Header: trasparente sull'hero, bianco dopo lo scroll ---------- */
   var header = document.getElementById('site-header');
   var hero = document.querySelector('.stage-hero') || document.querySelector('.hero');
   var headerLimit = function () { return hero ? hero.offsetHeight - 90 : 10; };   // ridefinito dal palco animato
@@ -43,11 +43,11 @@
      La sezione .stage è alta 2 schermate; il suo contenitore resta agganciato
      allo schermo (sticky) e l'avanzamento p (0→1) guida una "timeline":
 
-       p 0.00–0.18  il testo dell'hero sale e svanisce
-       p 0.05–0.55  il logo ruota in 3D (mezzo giro): a metà è di taglio, lì cambia
-                    colore da bianco a blu mentre lo sfondo passa dal blu al chiaro
-       p 0.05–0.62  il logo vola dal centro a destra e si ingrandisce, compare il disco
-       p 0.45–0.72  a sinistra entra il testo "Lo Studio"; da p 0.66 i valori in cascata (a tempo)
+       p 0.00–0.22  il testo dell'hero sale e svanisce
+       p 0.12–0.45  l'immagine del palazzo sfuma nel fondo chiaro
+       p 0.05–0.62  il logo scivola dal centro a destra e si ingrandisce, compare il disco
+                    (SPIN = true riattiva anche il mezzo giro in 3D, p 0.05–0.55)
+       p 0.40–0.70  a sinistra entra il testo "Lo Studio"; da p 0.66 i valori in cascata (a tempo)
        p 0.72–1.00  lettura: tutto FERMO
        uscita       il palco si sgancia: la schermata Studio scorre via in modo naturale
                     mentre il logo (0.8 schermate di scroll) diventa la filigrana fissa,
@@ -82,6 +82,7 @@
   function easeIn(t) { return t * t * t; }
   function smooth(t) { return t * t * t * (t * (t * 6 - 15) + 10); }        // smootherstep: parte e arriva con velocità zero
 
+  var SPIN = false;                                                        // mezzo giro 3D del logo durante lo scroll
   var S = { top: 0, len: 1 }, K0 = {}, K2 = {}, WM = {}, D = 0;
 
   function layout() {
@@ -106,8 +107,11 @@
     if (heroContent) heroContent.style.transform = prev;
     K0 = { cx: r.left - k.left + r.width / 2, cy: r.top - k.top + r.height / 2, w: r.width };
     // K2 = logo "protagonista" accanto al testo Lo Studio
-    K2 = mobile ? { cx: vw * 0.5, cy: vh * 0.24, w: Math.min(vw * 0.44, 230) }
-                : { cx: vw * 0.72, cy: vh * 0.53, w: Math.min(vw * 0.34, 470) };
+    // Smartphone: il logo occupa lo spazio libero tra il menu e il testo, così non lo copre mai
+    var hh = header ? header.offsetHeight : 76, txt = studio.querySelector('.stage-studio-text');
+    var free = mobile && txt ? Math.max(90, k.height - parseFloat(getComputedStyle(studio).paddingBottom) - txt.offsetHeight - hh) : 0;
+    K2 = mobile ? { cx: vw * 0.5, cy: hh + free / 2, w: Math.min(vw * 0.44, 230, free * 0.62) }
+                : { cx: vw * 0.72, cy: vh * 0.53, w: Math.min(vw * 0.34, 470, vh * 0.6) };
     D = K2.w * 1.45;
     if (disk) { disk.style.width = D + 'px'; disk.style.height = D + 'px'; }
     if (anchor) anchor.style.top = Math.round(S.len * 0.9) + 'px';    // "Lo Studio" nel menu: momento di lettura (logo fermo)
@@ -199,9 +203,10 @@
       brand.style.setProperty('--tro', Math.min(1, after * 25).toFixed(3));
     }
 
-    /* ---- Rotazione 3D con cambio colore quando il logo è di taglio ---- */
+    /* ---- Rotazione 3D del logo (solo se SPIN = true) ---- */
+    // Disattivata: serviva a nascondere il passaggio di colore bianco → blu, ora il logo è sempre a colori.
     // Mezzo giro continuo (0→180°): oltre 90° si sottraggono 180° così non appare mai specchiato.
-    var r = seg(p, 0.05, 0.55), a180 = 180 * smooth(r);
+    var r = seg(p, 0.05, 0.55), a180 = SPIN ? 180 * smooth(r) : 0;
     var ang = a180 > 90 ? a180 - 180 : a180;
     // a rotazione finita niente trasformazione 3D: il browser può ridisegnare il logo nitido
     // Logo fermo (non in rotazione): si esce dalla modalità 3D. Dentro un contesto 3D (perspective)
@@ -209,7 +214,6 @@
     var flat = Math.abs(ang) < 0.01;
     smRot.style.transform = flat ? 'none' : 'rotateY(' + ang.toFixed(2) + 'deg)';
     sm.classList.toggle('is-flat', flat);
-    sm.classList.toggle('is-dark', a180 > 90);
 
     /* ---- Disco chiaro dietro al logo (scorre via insieme alla schermata) ---- */
     if (disk) {
@@ -217,16 +221,16 @@
       disk.style.transform = 'translate(' + (K2.cx - D / 2).toFixed(1) + 'px,' + (K2.cy - D / 2).toFixed(1) + 'px) scale(' + ds.toFixed(4) + ')';
     }
 
-    /* ---- Hero: il testo sale e svanisce, poi lo sfondo blu lascia il posto al chiaro ---- */
-    var h = smooth(seg(p, 0, 0.18));
+    /* ---- Hero: il testo sale e svanisce, poi l'immagine sfuma nel fondo chiaro ---- */
+    var h = smooth(seg(p, 0, 0.22));
     if (heroContent) { heroContent.style.opacity = (1 - h).toFixed(3); heroContent.style.transform = 'translateY(' + (-70 * h).toFixed(1) + 'px)'; }
     if (cue) cue.style.opacity = (1 - seg(p, 0, 0.05)).toFixed(3);
-    var bg = 1 - smooth(seg(p, 0.2, 0.42));                               // centrato sul momento "di taglio" (p≈0.3)
+    var bg = 1 - smooth(seg(p, 0.12, 0.45));
     hero.style.opacity = bg.toFixed(3);
     hero.style.visibility = bg <= 0 ? 'hidden' : '';
 
     /* ---- Testo "Lo Studio": entra e poi resta (esce scorrendo con la pagina) ---- */
-    var tin = smooth(seg(p, 0.45, 0.72));
+    var tin = smooth(seg(p, 0.4, 0.7));
     var mobile = window.innerWidth < 768;
     studio.style.opacity = tin.toFixed(3);
     studio.style.visibility = tin > 0.01 ? 'visible' : 'hidden';
@@ -255,9 +259,59 @@
     if (sy !== target) rafId = requestAnimationFrame(tick);
     else { rafId = null; lastT = 0; }
   }
-  function onScroll() { if (!rafId) rafId = requestAnimationFrame(tick); }
+  function onScroll() { if (!glide && !rafId) rafId = requestAnimationFrame(tick); }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { layout(); sy = window.scrollY; onHeader(); onStage(sy); });
+  /* ---- Clic sui link interni alla pagina ("Lo Studio", "Contattaci"…): scorrimento guidato.
+     Lo scorrimento nativo del browser attraversa il palco in circa mezzo secondo, con in più l'inerzia
+     qui sopra: l'animazione appariva a scatti. Qui durata e curva sono decise da noi e il palco segue
+     la stessa posizione, fotogramma per fotogramma. Rotellina, tocco o tastiera la interrompono. ---- */
+  var glide = null;
+  function targetY(el) {
+    var y = (animated && el === anchor) ? S.top + S.len * 0.9
+          : el.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0);
+    return Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
+  }
+  function stopGlide() {
+    if (!glide) return;
+    cancelAnimationFrame(glide.raf); glide = null;
+    root.style.scrollBehavior = '';
+    onScroll();
+  }
+  function glideTo(el, done) {
+    stopGlide();
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; lastT = 0; }
+    var from = window.scrollY, t0 = null;
+    var dur = Math.min(1900, 600 + Math.abs(targetY(el) - from) * 1.2);     // ms: più strada = più tempo, con un tetto
+    root.style.scrollBehavior = 'auto';
+    glide = { raf: 0 };
+    (function step(t) {
+      if (t0 === null) t0 = t;
+      var k = clamp((t - t0) / dur), e = 0.5 - Math.cos(Math.PI * k) / 2;   // partenza e arrivo dolci
+      sy = lerp(from, targetY(el), e);
+      window.scrollTo(0, sy);
+      onHeader(); onStage(sy);
+      if (k < 1) glide.raf = requestAnimationFrame(step);
+      else { stopGlide(); if (done) done(); }
+    })(performance.now());
+  }
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, stopGlide, { passive: true });
+  });
+  document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
+      if (!el || reduceMotion || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      glideTo(el, function () {
+        if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+        // il focus segue la destinazione (tastiera e lettori di schermo)
+        var f = el === anchor && studio ? studio.querySelector('h2') : el;
+        if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+      });
+    });
+  });
+
   /* Arrivo con un'àncora nell'indirizzo (es. index.html#studio dalle pagine interne): si va subito
      al punto giusto, senza scorrimento animato e senza rivedere l'animazione d'apertura "di corsa". */
   var root0 = document.documentElement;
