@@ -365,7 +365,7 @@ body { font-family: var(--cp-font-sans); color: var(--cp-ink); background: var(-
 
 /* Header su smartphone stretti: marchio più compatto per lasciare spazio a IT/EN e menu */
 @media (max-width: 430px) {
-  .site-header .brand-text { font-size: .9rem; letter-spacing: .01em; white-space: nowrap; }
+  .site-header .brand-text { font-size: 1.05rem; letter-spacing: .01em; white-space: nowrap; }
   .site-header .brand-logo { height: 1.75rem; }
   .site-header .lang-switch { margin-left: .25rem; }
 }
@@ -434,7 +434,7 @@ body { font-family: var(--cp-font-sans); color: var(--cp-ink); background: var(-
 
 /* ---------- Smartphone piccoli: header e hero più compatti ---------- */
 @media (max-width: 374px) {
-  .site-header .brand-text { font-size: .78rem; }
+  .site-header .brand-text { font-size: .88rem; }
   .site-header .brand-logo { height: 1.5rem; }
   .site-header a:has(> .brand-logo) { gap: .5rem; }
   .hero-content .hero-rule { letter-spacing: .1em; }
