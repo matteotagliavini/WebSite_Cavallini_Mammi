@@ -7,6 +7,7 @@ I comandi si eseguono nella cartella del progetto (PowerShell o Git Bash).
 
 | Versione | Data       | Commit  | Contenuto |
 |----------|------------|---------|-----------|
+| `v4.1`   | 22/12/2026 | (tag)   | Pagina sedi: pulsanti "Apri in Google Maps" tutti blu |
 | `v4.0`   | 22/12/2026 | (tag)   | Prima schermata chiara con logo a colori originali, marchio in maiuscolo, scorrimento graduale verso "Lo Studio", "Dove siamo" apre la pagina sedi, indirizzi di Modena e Pieve di Soligo, tolta Bergamo |
 | `v3.0`   | 11/11/2026 | 21e5ae8 | Font stile Avenir, pagina sedi, team in tre categorie, prima schermata blu |
 | `v2.0`   | 24/10/2026 | 4fa9a2d | Contenuti del cliente, logo ufficiale, versione inglese, servizi compatti, logo nitido |
@@ -30,7 +31,7 @@ git commit -m "Rollback alla versione v3.0"
 git push
 ```
 
-Per annullare il rollback, stessi comandi con `v4.0`.
+Per annullare il rollback, stessi comandi con l'etichetta della versione più recente.
 
 ## Riportare un solo file
 
@@ -49,6 +50,6 @@ oppure ripristina anche il file corrispondente in `en/`.
 2. Fai il commit, poi crea l'etichetta e pubblica:
 
 ```
-git tag -a v4.1 -m "Descrizione breve"
+git tag -a v4.2 -m "Descrizione breve"
 git push origin main --tags
 ```
