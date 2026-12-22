@@ -269,14 +269,48 @@
   var glide = null;
   function targetY(el) {
     var y = (animated && el === anchor) ? S.top + S.len * 0.9
-          : el.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0);
+          // si toglie lo spostamento temporaneo di .reveal (24px) e si rispetta scroll-margin-top
+          : el.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0)
+            - (new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0) - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
     return Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
   }
   function stopGlide() {
     if (!glide) return;
-    cancelAnimationFrame(glide.raf); glide = null;
+    cancelAnimationFrame(glide.raf); clearTimeout(glide.timer); glide = null;
+    if (veil) veil.classList.remove('is-on');
     root.style.scrollBehavior = '';
     onScroll();
+  }
+  /* Salti lunghi (es. "Scopri i servizi" dalla prima schermata): attraversare di corsa l'animazione del
+     logo e le sezioni intermedie risulta caotico. Un velo del colore di fondo copre la pagina, ci si sposta
+     subito a destinazione e il velo si toglie. Il menu (z-index 50) resta sempre visibile. */
+  var veil = null;
+  if (!reduceMotion) {
+    veil = document.createElement('div');
+    veil.className = 'jump-veil'; veil.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(veil);
+  }
+  function fadeTo(el, done) {
+    stopGlide();
+    var g = glide = { raf: 0 }, moved = false;
+    veil.classList.add('is-on');
+    veil.addEventListener('transitionend', move, { once: true });            // ci si sposta solo a velo pieno
+    g.timer = setTimeout(move, 600);                                        // riserva, se l'evento non arriva
+    function move() {
+      if (moved || glide !== g) return;                                    // già fatto, o interrotto dall'utente
+      moved = true; clearTimeout(g.timer);
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; lastT = 0; }
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, targetY(el));
+      sy = window.scrollY;
+      onHeader(); onStage(sy);
+      // un fotogramma per disegnare la destinazione, poi il velo si apre
+      glide.raf = requestAnimationFrame(function () { glide.raf = requestAnimationFrame(function () { stopGlide(); if (done) done(); }); });
+    }
+  }
+  function goTo(el, done) {
+    if (Math.abs(targetY(el) - window.scrollY) > window.innerHeight * 1.5) fadeTo(el, done);
+    else glideTo(el, done);
   }
   function glideTo(el, done) {
     stopGlide();
@@ -303,7 +337,7 @@
       var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
       if (!el || reduceMotion || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      glideTo(el, function () {
+      goTo(el, function () {
         if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
         // il focus segue la destinazione (tastiera e lettori di schermo)
         var f = el === anchor && studio ? studio.querySelector('h2') : el;

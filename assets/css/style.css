@@ -275,6 +275,11 @@ body { font-family: var(--cp-font-sans); color: var(--cp-ink); background: var(-
 
 .map-consent { background: linear-gradient(135deg, var(--cp-surface-alt), #E8EEF5); }
 
+/* ---------- Velo per i salti lunghi tra sezioni (vedi fadeTo in main.js) ---------- */
+#contatti { scroll-margin-top: 32px; }
+.jump-veil { position: fixed; inset: 0; z-index: 45; background: var(--cp-surface-alt); opacity: 0; pointer-events: none; transition: opacity .45s ease-out; }
+.jump-veil.is-on { opacity: 1; transition: opacity .24s ease-in; }
+
 /* ---------- Reveal on scroll ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
