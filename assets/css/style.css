@@ -16,10 +16,12 @@
   --cp-muted: #4B5563;
   --cp-line: #E5E7EB;
 
-  /* Font: Avenir Next LT Pro (se installato sul dispositivo) con Nunito Sans come alternativa web gratuita.
+  /* Font: Nunito Sans su tutti i dispositivi (scelta del 22/12/2026), così PC e telefoni mostrano lo stesso sito.
+     Avenir Next, chiesto dal cliente, richiede una licenza web: se viene acquistata si aggiungono i file woff2
+     con un @font-face e si mette il suo nome per primo qui e nel fontFamily di Tailwind nelle pagine.
      Titoli e testi usano la stessa famiglia; il nome "serif" resta solo per compatibilità con le classi. */
-  --cp-font-serif: "Avenir Next LT Pro", "Avenir Next", Avenir, "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --cp-font-sans: "Avenir Next LT Pro", "Avenir Next", Avenir, "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cp-font-serif: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cp-font-sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --cp-radius: 6px;
   --cp-header-h: 76px;
@@ -467,3 +469,6 @@ body { font-family: var(--cp-font-sans); color: var(--cp-ink); background: var(-
   .hero-content .hero-cta { margin-top: 1.5rem; gap: .75rem; }
   .stage-hero .scroll-cue { display: none; }
 }
+
+/* Smartphone di media altezza: la linea di scorrimento finirebbe dietro ai pulsanti */
+@media (max-width: 767px) and (max-height: 800px) { .stage-hero .scroll-cue { display: none; } }
