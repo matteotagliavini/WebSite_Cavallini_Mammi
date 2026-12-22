@@ -7,6 +7,7 @@ I comandi si eseguono nella cartella del progetto (PowerShell o Git Bash).
 
 | Versione | Data       | Commit  | Contenuto |
 |----------|------------|---------|-----------|
+| `v4.2`   | 22/12/2026 | (tag)   | Ripristinata la sede di Bergamo (pagina sedi, "Dove siamo" in home, versione inglese) |
 | `v4.1`   | 22/12/2026 | (tag)   | Pagina sedi: pulsanti "Apri in Google Maps" tutti blu |
 | `v4.0`   | 22/12/2026 | (tag)   | Prima schermata chiara con logo a colori originali, marchio in maiuscolo, scorrimento graduale verso "Lo Studio", "Dove siamo" apre la pagina sedi, indirizzi di Modena e Pieve di Soligo, tolta Bergamo |
 | `v3.0`   | 11/11/2026 | 21e5ae8 | Font stile Avenir, pagina sedi, team in tre categorie, prima schermata blu |
